@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[붙임2] [트랙 1] 신산업 분야 경력기술서 (A4 가로)</title>
+  <!-- html2pdf.js CDN (온라인 환경에서 즉시 PDF 파일 다운로드 지원, 오프라인 시 브라우저 PDF 인쇄 자동 전환) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+  <style>
+    :root {
+      --navy: #254061;
+      --purple-bar: #6b5b95;
+      --gray-dark: #b2b2b2;
+      --gray-mid: #d9d9d9;
+      --gray-light: #efefef;
+      --border-strong: #222222;
+      --border-thin: #666666;
+      --red-accent: #d92b2b;
+      --blue-sample: #2b579a;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px 0 40px;
+      background-color: #dde2e8;
+      font-family: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", sans-serif;
+      color: #111;
+    }
+
+    /* 상단 컨트롤 툴바 (인쇄/PDF/Word 변환 시 숨김) */
+    .toolbar {
+      width: 297mm;
+      margin: 0 auto 14px;
+      background: #1e293b;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toolbar-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .status-badge {
+      font-size: 12px;
+      background: #334155;
+      color: #94a3b8;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .status-badge.saved {
+      background: #065f46;
+      color: #a7f3d0;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 6px;
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .btn-sample { background: #475569; color: #fff; }
+    .btn-reset { background: #64748b; color: #fff; }
+    .btn-save { background: #0ea5e9; color: #fff; }
+    .btn-json { background: #3b82f6; color: #fff; }
+    .btn-print { background: #10b981; color: #fff; }
+    .btn-pdf { background: #ef4444; color: #fff; }
+    .btn-word { background: #2563eb; color: #fff; }
+
+    /* A4 가로 용지 컨테이너 (297mm x 210mm) */
+    .a4-landscape-page {
+      width: 297mm;
+      min-height: 210mm;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 8mm 10mm;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 4.5px;
+    }
+
+    /* 상단 타이틀 영역 */
+    .doc-header {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      height: 34px;
+      margin-bottom: 2px;
+    }
+
+    .doc-badge {
+      background: var(--navy);
+      color: #fff;
+      font-weight: 700;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 18px;
+      letter-spacing: 1px;
+      border: 1px solid var(--navy);
+      flex-shrink: 0;
+    }
+
+    .doc-title-box {
+      flex: 1;
+      border: 1px solid #555;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: #fff;
+    }
+
+    .doc-title-highlight {
+      position: relative;
+      display: inline-block;
+      margin: 0 5px;
+      padding-bottom: 2px;
+      border-bottom: 3.5px solid var(--purple-bar);
+    }
+
+    /* 공통 테이블 스타일 */
+    table.form-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      border: 1.5px solid var(--border-strong);
+      font-size: 10.5px;
+    }
+
+    table.form-table th,
+    table.form-table td {
+      border: 1px solid var(--border-thin);
+      padding: 2px 4px;
+      text-align: center;
+      vertical-align: middle;
+      line-height: 1.2;
+      word-break: keep-all;
+    }
+
+    /* 좌측 대분류 헤더 셀 */
+    .sec-head {
+      background-color: var(--gray-dark);
+      font-weight: 700;
+      font-size: 12px;
+      line-height: 1.35;
+      border-right: 1.2px solid var(--border-strong) !important;
+    }
+
+    .sub-sec-head {
+      background-color: var(--gray-mid);
+      font-weight: 700;
+      font-size: 10.5px;
+      line-height: 1.25;
+    }
+
+    .col-head-gray {
+      background-color: var(--gray-dark);
+      font-weight: 700;
+      font-size: 11px;
+      height: 20px;
+    }
+
+    .col-head-light {
+      background-color: var(--gray-light);
+      font-weight: 700;
+      font-size: 9.5px;
+      height: 17px;
+    }
+
+    .col-head-group {
+      background-color: #e4e4e4;
+      font-weight: 700;
+      font-size: 9px;
+      height: 16px;
+      color: #222;
+    }
+
+    .red-text {
+      color: var(--red-accent);
+      font-weight: 700;
+    }
+
+    /* 입력 필드 공통 */
+    .cell-input {
+      width: 100%;
+      height: 100%;
+      min-height: 18px;
+      border: none;
+      outline: none;
+      background: transparent;
+      text-align: center;
+      font-family: inherit;
+      font-size: 11px;
+      color: #111;
+      padding: 1px 4px;
+    }
+
+    .cell-input.left {
+      text-align: left;
+    }
+
+    .cell-input::placeholder {
+      color: #778899;
+      font-style: italic;
+      font-size: 10px;
+    }
+
+    .cell-input:focus {
+      background-color: #f0f7ff;
+    }
+
+    /* 클릭형 체크박스 셀 */
+    .check-cell {
+      height: 18px;
+      cursor: pointer;
+      user-select: none;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #1d4ed8;
+      background-color: #fff;
+      transition: background-color 0.1s;
+    }
+
+    .check-cell:hover {
+      background-color: #f0f7ff;
+    }
+
+    .check-cell.checked {
+      background-color: #f8fbff;
+    }
+
+    /* 경력기술서 본문 영역 */
+    .career-container {
+      text-align: left !important;
+      vertical-align: top !important;
+      padding: 6px 10px !important;
+    }
+
+    .career-tag-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+      margin-top: 2px;
+    }
+
+    .career-tag-box {
+      background-color: var(--gray-mid);
+      font-weight: 700;
+      font-size: 11.5px;
+      padding: 3px 22px;
+      display: inline-block;
+      border: 1px solid #bbb;
+    }
+
+    .career-guide-red {
+      color: var(--red-accent);
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+
+    .career-fields-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-bottom: 6px;
+    }
+
+    .career-field-line {
+      display: flex;
+      align-items: center;
+      font-size: 11.5px;
+      line-height: 1.35;
+    }
+
+    .career-field-label {
+      font-weight: 600;
+      white-space: nowrap;
+      margin-right: 4px;
+    }
+
+    .career-inline-input {
+      flex: 1;
+      border: none;
+      border-bottom: 1px dashed transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 11.5px;
+      color: #111;
+      padding: 1px 4px;
+      background: transparent;
+    }
+
+    .career-inline-input:focus {
+      background-color: #f0f7ff;
+      border-bottom-color: #93c5fd;
+    }
+
+    .career-textarea {
+      width: 100%;
+      border: 1px dashed transparent;
+      outline: none;
+      resize: vertical;
+      font-family: inherit;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: #111;
+      background: transparent;
+      padding: 2px 4px;
+      min-height: 64px;
+    }
+
+    .career-textarea:focus {
+      background-color: #f0f7ff;
+      border-color: #93c5fd;
+    }
+
+    /* 하단 도움말 안내 (인쇄 시 숨김) */
+    .helper-bar {
+      width: 297mm;
+      margin: 8px auto 0;
+      font-size: 12px;
+      color: #475569;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 4px;
+    }
+
+    /* A4 가로 인쇄 최적화 */
+    @page {
+      size: A4 landscape;
+      margin: 7mm 9mm;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+        margin: 0;
+      }
+      .toolbar,
+      .helper-bar {
+        display: none !important;
+      }
+      .a4-landscape-page {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+      .cell-input::placeholder,
+      .career-inline-input::placeholder,
+      .career-textarea::placeholder {
+        color: transparent !important;
+      }
+      .career-textarea {
+        resize: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 기능 툴바 -->
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <span class="toolbar-title">📄 [붙임2] 신산업 분야 경력기술서 (A4 가로 전용 양식)</span>
+      <span id="saveStatus" class="status-badge">자동 저장 대기중</span>
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" class="btn btn-sample" onclick="fillSampleData()" title="이미지 원본의 예시 데이터를 채웁니다">✨ 예시 채우기</button>
+      <button type="button" class="btn btn-reset" onclick="resetForm()" title="모든 입력값을 비웁니다">🔄 초기화</button>
+      <button type="button" class="btn btn-save" onclick="saveToLocal(true)" title="브라우저에 현재 작성 내용을 저장합니다">💾 저장</button>
+      <button type="button" class="btn btn-json" onclick="exportJson()" title="작성 데이터를 파일로 백업합니다">📤 데이터 백업</button>
+      <button type="button" class="btn btn-json" onclick="document.getElementById('jsonFileInput').click()" title="백업한 JSON 파일을 불러옵니다">📥 불러오기</button>
+      <input type="file" id="jsonFileInput" accept=".json" style="display:none" onchange="importJson(event)" />
+      <button type="button" class="btn btn-print" onclick="window.print()" title="A4 가로 규격으로 인쇄하거나 브라우저 PDF로 저장합니다">🖨️ 인쇄 / PDF 저장</button>
+      <button type="button" class="btn btn-pdf" onclick="downloadPdf()" title="PDF 파일(.pdf)로 즉시 다운로드합니다">📕 PDF 다운로드</button>
+      <button type="button" class="btn btn-word" onclick="downloadWord()" title="MS Word(.doc) 가로 양식으로 다운로드합니다">📘 Word 다운로드</button>
+    </div>
+  </div>
+
+  <!-- A4 가로 본문 페이지 -->
+  <div id="pageContainer" class="a4-landscape-page">
+
+    <!-- 문서 상단 제목 -->
+    <div class="doc-header">
+      <div class="doc-badge">붙임2</div>
+      <div class="doc-title-box">
+        [트랙 1]&nbsp;<span class="doc-title-highlight">신산업 분야</span>&nbsp;경력기술서
+      </div>
+    </div>
+
+    <!-- 1. 신청자 기본정보 -->
+    <table class="form-table" aria-label="신청자 기본정보">
+      <colgroup>
+        <col style="width: 11%;" />
+        <col style="width: 29.6%;" />
+        <col style="width: 29.7%;" />
+        <col style="width: 29.7%;" />
+      </colgroup>
+      <tbody>
+        <tr>
+          <th class="sec-head" rowspan="2">신청자<br />기본정보</th>
+          <th class="col-head-gray">이름</th>
+          <th class="col-head-gray">(현재) 소속</th>
+          <th class="col-head-gray">(현재) 직위</th>
+        </tr>
+        <tr>
+          <td style="height: 24px;">
+            <input type="text" id="applicant_name" class="cell-input" placeholder="예: 김창업" />
+          </td>
+          <td>
+            <input type="text" id="applicant_org" class="cell-input" placeholder="예: 창업진흥원" />
+          </td>
+          <td>
+            <input type="text" id="applicant_title" class="cell-input" placeholder="예: 선임연구원" />
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 2. 기술 분야 (필수 입력) -->
+    <!-- 열 정렬을 위해 우측 데이터 영역을 168칼럼(6, 7, 8, 3의 최소공배수) 그리드로 설계 -->
+    <table class="form-table" aria-label="기술 분야 (필수 입력)">
+      <tbody>
+        <!-- 2-1. 신산업 분야 (중기로드맵) - 1행(6개 항목, 각 colspan=28) -->
+        <tr>
+          <th class="sec-head" rowspan="11" style="width: 6%;">
+            기술<br />분야<br /><span class="red-text">(필수<br />입력)</span>
+          </th>
+          <th class="sub-sec-head" rowspan="5" style="width: 11%;">
+            신산업 분야<br />(중기로드맵)
+          </th>
+          <th class="col-head-light" colspan="28">AI</th>
+          <th class="col-head-light" colspan="28">바이오·의료</th>
+          <th class="col-head-light" colspan="28">반도체·디스플레이</th>
+          <th class="col-head-light" colspan="28">차세대통신</th>
+          <th class="col-head-light" colspan="28">첨단소재</th>
+          <th class="col-head-light" colspan="28">첨단제조</th>
+        </tr>
+        <tr>
+          <td class="check-cell" colspan="28" data-group="new_ind" data-key="new_ind_ai" onclick="toggleCheck(this)"></td>
+          <td class="check-cell" colspan="28" data-group="new_ind" data-key="new_ind_bio" onclick="toggleCheck(this)"></td>
+          <td class="check-cell" colspan="28" data-group="new_ind" data-key="new_ind_semi" onclick="toggleCheck(this)"></td>
+          <td class="check-cell" colspan="28" data-group="new_ind" data-key="new_ind_comm" onclick="toggleCheck(this)"></td>
+          <td class="check-cell" colspan="28" data-group="new_ind" data-key="new_ind_mat" onclick="toggleCheck(this)"></td>
+          <td class="check-cell" colspan="28" data-group="new_ind" data-key="new_ind_mfg" onclick="toggleCheck(this)"></td>
+        </tr>
+        <!-- 2-1. 신산업 분야 (중기로드맵) - 2행(7개 항목, 각 colspan=24) -->
+        <tr>
+          <th class="col-head-light" colspan="24">로봇</th>
+          <th class="col-head-light" colspan="24">미래 모빌리티</th>
+          <th class="col-head-light" colspan="24">기후·에너지</th>
+          <th class="col-head-light" colspan="24">이차전지</th>
+          <th class="col-head-light" colspan="24">사이버보안</th>
+          <th class="col-head-light" colspan="24">양자</th>
+          <th class="col-head-light" colspan="24"><span class="red-text">우주</span></th>
+        </tr>
+        <tr>
+          <td class="check-cell" colspan="24" data-group="new_ind" data-key="new_ind_robot" onclick="toggleCheck(this)"></td>
+          <td class="check-cell" colspan="24" data-group="new_ind" data-key="new_ind_mob" onclick="toggleCheck(this)"></td>
+          <td class="check-cell" colspan="24" data-group="new_ind" data-key="new_ind_climate" onclick="toggleCheck(this)"></td>
+          <td class="check-cell" colspan="24" data-group="new_ind" data-key="new_ind_battery" onclick="toggleCheck(this)"></td>
+          <td class="check-cell" colspan="24" data-group="new_ind" data-key="new_ind_cyber" onclick="toggleCheck(this)"></td>
+          <td class="check-cell" colspan="24" data-group="new_ind" data-key="new_ind_quantum" onclick="toggleCheck(this)"></td>
+          <td class="check-cell" colspan="24" data-group="new_ind" data-key="new_ind_space" onclick="toggleCheck(this)"></td>
+        </tr>
+        <!-- 중분류 입력행 -->
+        <tr>
+          <th class="col-head-light" colspan="24">중분류</th>
+          <td colspan="144" style="text-align: left; padding: 1px 6px;">
+            <input
+              type="text"
+              id="new_ind_mid_category"
+              class="cell-input left"
+              placeholder="중분류 : (예: AI 에이전트)  ※ 신산업 분야 해당자만 대분류 1개 체크 후 중분류 기재"
+            />
+          </td>
+        </tr>
+
+        <!-- 2-2. 산업기술분류 (1지망 분류) - 8개 항목 (각 colspan=21) -->
+        <tr>
+          <th class="sub-sec-head" rowspan="2">
+            산업기술분류<br />(1지망 분류)
+          </th>
+          <th class="col-head-light" colspan="21">정보·통신</th>
+          <th class="col-head-light" colspan="21">기계·소재</th>
+          <th class="col-head-light" colspan="21">바이오·의료</th>
+          <th class="col-head-light" colspan="21">전기·전자</th>
+          <th class="col-head-light" colspan="21">공예·디자인</th>
+          <th class="col-head-light" colspan="21">화학</th>
+          <th class="col-head-light" colspan="21">에너지·자원</th>
+          <th class="col-head-light" colspan="21">세라믹</th>
+        </tr>
+        <tr>
+          <td class="check-cell" colspan="21" data-group="ind_tech" data-key="ind_tech_it" onclick="toggleCheck(this)"></td>
+          <td class="check-cell" colspan="21" data-group="ind_tech" data-key="ind_tech_mach" onclick="toggleCheck(this)"></td>
+          <td class="check-cell" colspan="21" data-group="ind_tech" data-key="ind_tech_bio" onclick="toggleCheck(this)"></td>
+          <td class="check-cell" colspan="21" data-group="ind_tech" data-key="ind_tech_elec" onclick="toggleCheck(this)"></td>
+          <td class="check-cell" colspan="21" data-group="ind_tech" data-key="ind_tech_design" onclick="toggleCheck(this)"></td>
+          <td class="check-cell" colspan="21" data-group="ind_tech" data-key="ind_tech_chem" onclick="toggleCheck(this)"></td>
+          <td class="check-cell" colspan="21" data-group="ind_tech" data-key="ind_tech_energy" onclick="toggleCheck(this)"></td>
+          <td class="check-cell" colspan="21" data-group="ind_tech" data-key="ind_tech_ceramic" onclick="toggleCheck(this)"></td>
+        </tr>
+
+        <!-- 2-3. 세부분류 (1~3지망) - 4개 영역 (구분 36 + 대분류 44 + 중분류 44 + 소분류 44 = 168) -->
+        <tr>
+          <th class="sub-sec-head" rowspan="4">
+            세부분류<br />(1~3지망)
+          </th>
+          <th class="col-head-light" colspan="36">구분</th>
+          <th class="col-head-light" colspan="44">대분류</th>
+          <th class="col-head-light" colspan="44">중분류</th>
+          <th class="col-head-light" colspan="44">소분류</th>
+        </tr>
+        <tr>
+          <th class="col-head-light" colspan="36" style="background:#fff;">1지망</th>
+          <td colspan="44"><input type="text" id="detail_1_large" class="cell-input" placeholder="예: 정보통신" /></td>
+          <td colspan="44"><input type="text" id="detail_1_mid" class="cell-input" placeholder="예: 소프트웨어" /></td>
+          <td colspan="44"><input type="text" id="detail_1_small" class="cell-input" placeholder="예: SW솔루션" /></td>
+        </tr>
+        <tr>
+          <th class="col-head-light" colspan="36" style="background:#fff;">2지망</th>
+          <td colspan="44"><input type="text" id="detail_2_large" class="cell-input" /></td>
+          <td colspan="44"><input type="text" id="detail_2_mid" class="cell-input" /></td>
+          <td colspan="44"><input type="text" id="detail_2_small" class="cell-input" /></td>
+        </tr>
+        <tr>
+          <th class="col-head-light" colspan="36" style="background:#fff;">3지망</th>
+          <td colspan="44"><input type="text" id="detail_3_large" class="cell-input" /></td>
+          <td colspan="44"><input type="text" id="detail_3_mid" class="cell-input" /></td>
+          <td colspan="44"><input type="text" id="detail_3_small" class="cell-input" /></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 3. 경영분야 (선택 입력) -->
+    <table class="form-table" aria-label="경영분야 (선택 입력)">
+      <colgroup>
+        <col style="width: 17%;" />
+        <col style="width: 8.3%;" />
+        <col style="width: 8.3%;" />
+        <col style="width: 8.3%;" />
+        <col style="width: 8.3%;" />
+        <col style="width: 8.3%;" />
+        <col style="width: 8.3%;" />
+        <col style="width: 8.3%;" />
+        <col style="width: 8.3%;" />
+        <col style="width: 8.3%;" />
+        <col style="width: 8.3%;" />
+      </colgroup>
+      <tbody>
+        <tr>
+          <th class="sec-head" rowspan="6">
+            경영분야<br /><span class="red-text">(선택 입력)</span>
+          </th>
+          <th class="col-head-group" colspan="2">&lt;사업관리&gt;</th>
+          <th class="col-head-group" colspan="3">&lt;기획·사무&gt;</th>
+          <th class="col-head-group" colspan="2">&lt;총무·인사&gt;</th>
+          <th class="col-head-group" colspan="2">&lt;재무·회계&gt;</th>
+          <th class="col-head-group"></th>
+        </tr>
+        <tr>
+          <th class="col-head-light">프로젝트관리</th>
+          <th class="col-head-light">해외마케팅</th>
+          <th class="col-head-light">경영기획</th>
+          <th class="col-head-light">홍보·광고</th>
+          <th class="col-head-light">마케팅</th>
+          <th class="col-head-light">총무</th>
+          <th class="col-head-light">인사·조직</th>
+          <th class="col-head-light">재무</th>
+          <th class="col-head-light">회계</th>
+          <th class="col-head-light">생산관리</th>
+        </tr>
+        <tr>
+          <td class="check-cell" data-key="mgmt_pm" onclick="toggleCheck(this)"></td>
+          <td class="check-cell" data-key="mgmt_global_mkt" onclick="toggleCheck(this)"></td>
+          <td class="check-cell" data-key="mgmt_plan" onclick="toggleCheck(this)"></td>
+          <td class="check-cell" data-key="mgmt_pr" onclick="toggleCheck(this)"></td>
+          <td class="check-cell" data-key="mgmt_mkt" onclick="toggleCheck(this)"></td>
+          <td class="check-cell" data-key="mgmt_ga" onclick="toggleCheck(this)"></td>
+          <td class="check-cell" data-key="mgmt_hr" onclick="toggleCheck(this)"></td>
+          <td class="check-cell" data-key="mgmt_fin" onclick="toggleCheck(this)"></td>
+          <td class="check-cell" data-key="mgmt_acc" onclick="toggleCheck(this)"></td>
+          <td class="check-cell" data-key="mgmt_prod" onclick="toggleCheck(this)"></td>
+        </tr>
+        <tr>
+          <th class="col-head-group" colspan="2">&lt;생산·품질관리&gt;</th>
+          <th class="col-head-group" colspan="4">&lt;금융&gt;</th>
+          <th class="col-head-group">&lt;법률&gt;</th>
+          <th class="col-head-group">&lt;영업&gt;</th>
+          <th class="col-head-group">&lt;부동산&gt;</th>
+          <th class="col-head-group">&lt;판매&gt;</th>
+        </tr>
+        <tr>
+          <th class="col-head-light">품질관리</th>
+          <th class="col-head-light">물류·구매관리</th>
+          <th class="col-head-light">신용분석</th>
+          <th class="col-head-light">자산운용</th>
+          <th class="col-head-light">금융영업·지원</th>
+          <th class="col-head-light">증권·외환</th>
+          <th class="col-head-light">지식재산관리</th>
+          <th class="col-head-light">일반·해외영업</th>
+          <th class="col-head-light">감정평가</th>
+          <th class="col-head-light">e-비즈니스</th>
+        </tr>
+        <tr>
+          <td class="check-cell" data-key="mgmt_qc" onclick="toggleCheck(this)"></td>
+          <td class="check-cell" data-key="mgmt_scm" onclick="toggleCheck(this)"></td>
+          <td class="check-cell" data-key="mgmt_credit" onclick="toggleCheck(this)"></td>
+          <td class="check-cell" data-key="mgmt_asset" onclick="toggleCheck(this)"></td>
+          <td class="check-cell" data-key="mgmt_finsales" onclick="toggleCheck(this)"></td>
+          <td class="check-cell" data-key="mgmt_fx" onclick="toggleCheck(this)"></td>
+          <td class="check-cell" data-key="mgmt_ip" onclick="toggleCheck(this)"></td>
+          <td class="check-cell" data-key="mgmt_sales" onclick="toggleCheck(this)"></td>
+          <td class="check-cell" data-key="mgmt_appraisal" onclick="toggleCheck(this)"></td>
+          <td class="check-cell" data-key="mgmt_ebiz" onclick="toggleCheck(this)"></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 4. 경력 기술서 -->
+    <table class="form-table" aria-label="경력 기술서" style="flex: 1;">
+      <colgroup>
+        <col style="width: 6%;" />
+        <col style="width: 94%;" />
+      </colgroup>
+      <tbody>
+        <tr>
+          <th class="sec-head">경력<br />기술서</th>
+          <td class="career-container">
+            <!-- [경력 상세 기술] -->
+            <div class="career-tag-row">
+              <div class="career-tag-box">[경력 상세 기술]</div>
+            </div>
+            <div class="career-fields-grid">
+              <div class="career-field-line">
+                <span class="career-field-label">▪소속기관 :</span>
+                <input type="text" id="career_org" class="career-inline-input" placeholder="(주)○○테크" />
+              </div>
+              <div class="career-field-line">
+                <span class="career-field-label">▪부서 :</span>
+                <input type="text" id="career_dept" class="career-inline-input" placeholder="AI 솔루션 개발팀" />
+              </div>
+              <div class="career-field-line">
+                <span class="career-field-label">▪직위 :</span>
+                <input type="text" id="career_pos" class="career-inline-input" placeholder="책임연구원" />
+              </div>
+              <div class="career-field-line">
+                <span class="career-field-label">▪재직기간 :</span>
+                <input type="text" id="career_period" class="career-inline-input" placeholder="2019.3 ~ 현재" />
+              </div>
+              <div class="career-field-line">
+                <span class="career-field-label">▪담당업무 :</span>
+                <input type="text" id="career_duty" class="career-inline-input" placeholder="제조업 스마트팩토리 환경의 설비 고장 예측모델 개발 등" />
+              </div>
+            </div>
+
+            <!-- [보유역량 및 연관성 기술] -->
+            <div class="career-tag-row" style="margin-top: 6px;">
+              <div class="career-tag-box">[보유역량 및 연관성 기술]</div>
+              <span class="career-guide-red">신산업 분야를 중심으로 작성(산업기술분류 포함)</span>
+            </div>
+            <textarea
+              id="career_competency"
+              class="career-textarea"
+              rows="4"
+              placeholder="▪수행한 프로젝트 및 직무는 인공지능 분야에서 요구되는 핵심 기술 요소를 모두 포함하고 있음&#10;▪특히, 제조공정에 AI 기술을 적용하여 AI 기술의 산업 응용성을 실현한 사례로 인정 가능하며, 실시간 고장 예측 등은 인공지능 기반 스마트 제조 분야의 대표적 적용 사례&#10;▪상기와 같은 경력은 인공지능 분야와 밀접한 연관성을 보유하고 있음"
+            ></textarea>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+  <!-- 하단 안내 문구 -->
+  <div class="helper-bar">
+    <span>💡 <strong>팁:</strong> 표 안의 빈 체크 칸을 클릭하면 <strong>✓</strong> 표시가 토글됩니다. 모든 입력 내용은 브라우저에 자동 저장됩니다.</span>
+    <span>A4 가로(297×210mm) 1페이지 맞춤 양식</span>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "kstartup_track1_career_form_v1";
+
+    const SAMPLE_DATA = {
+      inputs: {
+        applicant_name: "김창업",
+        applicant_org: "창업진흥원",
+        applicant_title: "선임연구원",
+        new_ind_mid_category: "중분류 : (예: AI 에이전트)  ※ 신산업 분야 해당자만 대분류 1개 체크 후 중분류 기재",
+        detail_1_large: "정보통신",
+        detail_1_mid: "소프트웨어",
+        detail_1_small: "SW솔루션",
+        detail_2_large: "",
+        detail_2_mid: "",
+        detail_2_small: "",
+        detail_3_large: "",
+        detail_3_mid: "",
+        detail_3_small: "",
+        career_org: "(주)○○테크",
+        career_dept: "AI 솔루션 개발팀",
+        career_pos: "책임연구원",
+        career_period: "2019.3 ~ 현재",
+        career_duty: "제조업 스마트팩토리 환경의 설비 고장 예측모델 개발 등",
+        career_competency:
+          "▪수행한 프로젝트 및 직무는 인공지능 분야에서 요구되는 핵심 기술 요소를 모두 포함하고 있음\n" +
+          "▪특히, 제조공정에 AI 기술을 적용하여 AI 기술의 산업 응용성을 실현한 사례로 인정 가능하며, 실시간 고장 예측 등은 인공지능 기반 스마트 제조 분야의 대표적 적용 사례\n" +
+          "▪상기와 같은 경력은 인공지능 분야와 밀접한 연관성을 보유하고 있음"
+      },
+      checks: {
+        new_ind_ai: true,
+        ind_tech_it: true
+      }
+    };
+
+    // 체크박스 셀 토글
+    function toggleCheck(cell) {
+      const isChecked = cell.classList.contains("checked");
+      if (isChecked) {
+        cell.classList.remove("checked");
+        cell.textContent = "";
+      } else {
+        cell.classList.add("checked");
+        cell.textContent = "✓";
+      }
+      saveToLocal(false);
+    }
+
+    // 현재 폼 데이터 수집
+    function collectFormData() {
+      const inputs = {};
+      document.querySelectorAll("input[type='text'], textarea").forEach((el) => {
+        if (el.id) inputs[el.id] = el.value;
+      });
+
+      const checks = {};
+      document.querySelectorAll(".check-cell").forEach((cell) => {
+        const key = cell.getAttribute("data-key");
+        if (key && cell.classList.contains("checked")) {
+          checks[key] = true;
+        }
+      });
+
+      return { inputs, checks, updatedAt: new Date().toISOString() };
+    }
+
+    // 폼 데이터 반영
+    function applyFormData(data) {
+      if (!data) return;
+      const inputs = data.inputs || {};
+      Object.keys(inputs).forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = inputs[id];
+      });
+
+      const checks = data.checks || {};
+      document.querySelectorAll(".check-cell").forEach((cell) => {
+        const key = cell.getAttribute("data-key");
+        if (key && checks[key]) {
+          cell.classList.add("checked");
+          cell.textContent = "✓";
+        } else {
+          cell.classList.remove("checked");
+          cell.textContent = "";
+        }
+      });
+    }
+
+    // 로컬스토리지 저장
+    function saveToLocal(showToast) {
+      try {
+        const data = collectFormData();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        const badge = document.getElementById("saveStatus");
+        const now = new Date();
+        const timeStr = now.toTimeString().slice(0, 8);
+        badge.textContent = "저장됨 (" + timeStr + ")";
+        badge.classList.add("saved");
+        if (showToast) {
+          alert("작성 내용이 브라우저에 저장되었습니다.");
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    // 예시 데이터 채우기
+    function fillSampleData() {
+      applyFormData(SAMPLE_DATA);
+      saveToLocal(false);
+    }
+
+    // 초기화
+    function resetForm() {
+      if (!confirm("작성 중인 모든 내용을 초기화하시겠습니까?")) return;
+      document.querySelectorAll("input[type='text'], textarea").forEach((el) => {
+        el.value = "";
+      });
+      document.querySelectorAll(".check-cell").forEach((cell) => {
+        cell.classList.remove("checked");
+        cell.textContent = "";
+      });
+      saveToLocal(false);
+    }
+
+    // JSON 백업 파일 다운로드
+    function exportJson() {
+      const data = collectFormData();
+      const name = (data.inputs.applicant_name || "신청자").trim();
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `[붙임2]_신산업분야_경력기술서_${name}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // JSON 백업 파일 불러오기
+    function importJson(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          applyFormData(parsed);
+          saveToLocal(false);
+          alert("데이터를 성공적으로 불러왔습니다.");
+        } catch (err) {
+          alert("올바른 JSON 파일이 아닙니다.");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    // PDF 파일 다운로드 (html2pdf.js 활용, 오프라인일 경우 window.print 안내)
+    async function downloadPdf() {
+      saveToLocal(false);
+      const data = collectFormData();
+      const name = (data.inputs.applicant_name || "신청자").trim();
+      const filename = `[붙임2]_신산업분야_경력기술서_${name}.pdf`;
+
+      if (typeof html2pdf === "undefined") {
+        alert("오프라인 환경이므로 브라우저 인쇄(PDF로 저장) 창을 엽니다. 대상에서 'PDF로 저장' 및 '가로' 방향을 선택해주세요.");
+        window.print();
+        return;
+      }
+
+      const element = document.getElementById("pageContainer");
+      const opt = {
+        margin: [0, 0, 0, 0],
+        filename: filename,
+        image: { type: "jpeg", quality: 0.98 },
+        html2canvas: {
+          scale: 2,
+          useCORS: true,
+          letterRendering: true,
+          scrollY: 0
+        },
+        jsPDF: {
+          unit: "mm",
+          format: "a4",
+          orientation: "landscape"
+        }
+      };
+
+      try {
+        await html2pdf().set(opt).from(element).save();
+      } catch (err) {
+        console.error(err);
+        window.print();
+      }
+    }
+
+    // HTML 이스케이프 유틸
+    function esc(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Word (.doc) 다운로드 - MS Word / 한컴오피스 가로 A4 완벽 호환 테이블 생성
+    function downloadWord() {
+      saveToLocal(false);
+      const d = collectFormData();
+      const inp = d.inputs;
+      const chk = (k) => (d.checks[k] ? "✓" : "&nbsp;");
+      const val = (k) => (inp[k] && inp[k].trim() !== "" ? esc(inp[k]) : "&nbsp;");
+      const competencyHtml = inp.career_competency
+        ? esc(inp.career_competency).replace(/\n/g, "<br/>")
+        : "&nbsp;";
+
+      const name = (inp.applicant_name || "신청자").trim();
+      const filename = `[붙임2]_신산업분야_경력기술서_${name}.doc`;
+
+      const wordHtml = `
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<title>[붙임2] 신산업 분야 경력기술서</title>
+<!--[if gte mso 9]>
+<xml>
+  <w:WordDocument>
+    <w:View>Print</w:View>
+    <w:Zoom>100</w:Zoom>
+    <w:DoNotOptimizeForBrowser/>
+  </w:WordDocument>
+</xml>
+<![endif]-->
+<style>
+  @page WordSection1 {
+    size: 841.9pt 595.3pt;
+    mso-page-orientation: landscape;
+    margin: 22.0pt 26.0pt 22.0pt 26.0pt;
+  }
+  div.WordSection1 {
+    page: WordSection1;
+  }
+  body {
+    font-family: "맑은 고딕", "Malgun Gothic", sans-serif;
+    font-size: 9.5pt;
+    color: #000000;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin-bottom: 5pt;
+  }
+  th, td {
+    border: 1pt solid #444444;
+    padding: 2.5pt 4pt;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 9pt;
+    line-height: 1.2;
+  }
+  .sec-head {
+    background-color: #b2b2b2;
+    font-weight: bold;
+    font-size: 10pt;
+  }
+  .sub-sec-head {
+    background-color: #d9d9d9;
+    font-weight: bold;
+    font-size: 9pt;
+  }
+  .col-head-gray {
+    background-color: #b2b2b2;
+    font-weight: bold;
+    font-size: 9.5pt;
+  }
+  .col-head-light {
+    background-color: #efefef;
+    font-weight: bold;
+    font-size: 8.5pt;
+  }
+  .col-head-group {
+    background-color: #e4e4e4;
+    font-weight: bold;
+    font-size: 8pt;
+  }
+  .chk {
+    color: #1d4ed8;
+    font-weight: bold;
+    font-size: 10.5pt;
+    height: 14pt;
+  }
+  .red {
+    color: #d92b2b;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+<div class="WordSection1">
+  <!-- 상단 타이틀 -->
+  <table style="border:none; margin-bottom:6pt;">
+    <tr>
+      <td style="width:11%; background:#254061; color:#ffffff; font-weight:bold; font-size:13pt; border:1pt solid #254061; height:26pt;">붙임2</td>
+      <td style="width:1%; border:none;"></td>
+      <td style="width:88%; text-align:left; padding-left:12pt; font-weight:bold; font-size:14pt; border:1pt solid #555555;">
+        [트랙 1] <span style="border-bottom:2.5pt solid #6b5b95;">신산업 분야</span> 경력기술서
+      </td>
+    </tr>
+  </table>
+
+  <!-- 1. 신청자 기본정보 -->
+  <table>
+    <tr>
+      <th class="sec-head" rowspan="2" style="width:11%;">신청자<br/>기본정보</th>
+      <th class="col-head-gray" style="width:29.6%;">이름</th>
+      <th class="col-head-gray" style="width:29.7%;">(현재) 소속</th>
+      <th class="col-head-gray" style="width:29.7%;">(현재) 직위</th>
+    </tr>
+    <tr>
+      <td style="height:18pt;">${val("applicant_name")}</td>
+      <td>${val("applicant_org")}</td>
+      <td>${val("applicant_title")}</td>
+    </tr>
+  </table>
+
+  <!-- 2. 기술 분야 (필수 입력) -->
+  <table>
+    <tr>
+      <th class="sec-head" rowspan="11" style="width:6%;">기술<br/>분야<br/><span class="red">(필수<br/>입력)</span></th>
+      <th class="sub-sec-head" rowspan="5" style="width:11%;">신산업 분야<br/>(중기로드맵)</th>
+      <th class="col-head-light" colspan="28">AI</th>
+      <th class="col-head-light" colspan="28">바이오·의료</th>
+      <th class="col-head-light" colspan="28">반도체·디스플레이</th>
+      <th class="col-head-light" colspan="28">차세대통신</th>
+      <th class="col-head-light" colspan="28">첨단소재</th>
+      <th class="col-head-light" colspan="28">첨단제조</th>
+    </tr>
+    <tr>
+      <td class="chk" colspan="28">${chk("new_ind_ai")}</td>
+      <td class="chk" colspan="28">${chk("new_ind_bio")}</td>
+      <td class="chk" colspan="28">${chk("new_ind_semi")}</td>
+      <td class="chk" colspan="28">${chk("new_ind_comm")}</td>
+      <td class="chk" colspan="28">${chk("new_ind_mat")}</td>
+      <td class="chk" colspan="28">${chk("new_ind_mfg")}</td>
+    </tr>
+    <tr>
+      <th class="col-head-light" colspan="24">로봇</th>
+      <th class="col-head-light" colspan="24">미래 모빌리티</th>
+      <th class="col-head-light" colspan="24">기후·에너지</th>
+      <th class="col-head-light" colspan="24">이차전지</th>
+      <th class="col-head-light" colspan="24">사이버보안</th>
+      <th class="col-head-light" colspan="24">양자</th>
+      <th class="col-head-light" colspan="24"><span class="red">우주</span></th>
+    </tr>
+    <tr>
+      <td class="chk" colspan="24">${chk("new_ind_robot")}</td>
+      <td class="chk" colspan="24">${chk("new_ind_mob")}</td>
+      <td class="chk" colspan="24">${chk("new_ind_climate")}</td>
+      <td class="chk" colspan="24">${chk("new_ind_battery")}</td>
+      <td class="chk" colspan="24">${chk("new_ind_cyber")}</td>
+      <td class="chk" colspan="24">${chk("new_ind_quantum")}</td>
+      <td class="chk" colspan="24">${chk("new_ind_space")}</td>
+    </tr>
+    <tr>
+      <th class="col-head-light" colspan="24">중분류</th>
+      <td colspan="144" style="text-align:left; padding-left:6pt;">${val("new_ind_mid_category")}</td>
+    </tr>
+    <tr>
+      <th class="sub-sec-head" rowspan="2">산업기술분류<br/>(1지망 분류)</th>
+      <th class="col-head-light" colspan="21">정보·통신</th>
+      <th class="col-head-light" colspan="21">기계·소재</th>
+      <th class="col-head-light" colspan="21">바이오·의료</th>
+      <th class="col-head-light" colspan="21">전기·전자</th>
+      <th class="col-head-light" colspan="21">공예·디자인</th>
+      <th class="col-head-light" colspan="21">화학</th>
+      <th class="col-head-light" colspan="21">에너지·자원</th>
+      <th class="col-head-light" colspan="21">세라믹</th>
+    </tr>
+    <tr>
+      <td class="chk" colspan="21">${chk("ind_tech_it")}</td>
+      <td class="chk" colspan="21">${chk("ind_tech_mach")}</td>
+      <td class="chk" colspan="21">${chk("ind_tech_bio")}</td>
+      <td class="chk" colspan="21">${chk("ind_tech_elec")}</td>
+      <td class="chk" colspan="21">${chk("ind_tech_design")}</td>
+      <td class="chk" colspan="21">${chk("ind_tech_chem")}</td>
+      <td class="chk" colspan="21">${chk("ind_tech_energy")}</td>
+      <td class="chk" colspan="21">${chk("ind_tech_ceramic")}</td>
+    </tr>
+    <tr>
+      <th class="sub-sec-head" rowspan="4">세부분류<br/>(1~3지망)</th>
+      <th class="col-head-light" colspan="36">구분</th>
+      <th class="col-head-light" colspan="44">대분류</th>
+      <th class="col-head-light" colspan="44">중분류</th>
+      <th class="col-head-light" colspan="44">소분류</th>
+    </tr>
+    <tr>
+      <td colspan="36">1지망</td>
+      <td colspan="44">${val("detail_1_large")}</td>
+      <td colspan="44">${val("detail_1_mid")}</td>
+      <td colspan="44">${val("detail_1_small")}</td>
+    </tr>
+    <tr>
+      <td colspan="36">2지망</td>
+      <td colspan="44">${val("detail_2_large")}</td>
+      <td colspan="44">${val("detail_2_mid")}</td>
+      <td colspan="44">${val("detail_2_small")}</td>
+    </tr>
+    <tr>
+      <td colspan="36">3지망</td>
+      <td colspan="44">${val("detail_3_large")}</td>
+      <td colspan="44">${val("detail_3_mid")}</td>
+      <td colspan="44">${val("detail_3_small")}</td>
+    </tr>
+  </table>
+
+  <!-- 3. 경영분야 (선택 입력) -->
+  <table>
+    <tr>
+      <th class="sec-head" rowspan="6" style="width:17%;">경영분야<br/><span class="red">(선택 입력)</span></th>
+      <th class="col-head-group" colspan="2">&lt;사업관리&gt;</th>
+      <th class="col-head-group" colspan="3">&lt;기획·사무&gt;</th>
+      <th class="col-head-group" colspan="2">&lt;총무·인사&gt;</th>
+      <th class="col-head-group" colspan="2">&lt;재무·회계&gt;</th>
+      <th class="col-head-group">&nbsp;</th>
+    </tr>
+    <tr>
+      <th class="col-head-light">프로젝트관리</th>
+      <th class="col-head-light">해외마케팅</th>
+      <th class="col-head-light">경영기획</th>
+      <th class="col-head-light">홍보·광고</th>
+      <th class="col-head-light">마케팅</th>
+      <th class="col-head-light">총무</th>
+      <th class="col-head-light">인사·조직</th>
+      <th class="col-head-light">재무</th>
+      <th class="col-head-light">회계</th>
+      <th class="col-head-light">생산관리</th>
+    </tr>
+    <tr>
+      <td class="chk">${chk("mgmt_pm")}</td>
+      <td class="chk">${chk("mgmt_global_mkt")}</td>
+      <td class="chk">${chk("mgmt_plan")}</td>
+      <td class="chk">${chk("mgmt_pr")}</td>
+      <td class="chk">${chk("mgmt_mkt")}</td>
+      <td class="chk">${chk("mgmt_ga")}</td>
+      <td class="chk">${chk("mgmt_hr")}</td>
+      <td class="chk">${chk("mgmt_fin")}</td>
+      <td class="chk">${chk("mgmt_acc")}</td>
+      <td class="chk">${chk("mgmt_prod")}</td>
+    </tr>
+    <tr>
+      <th class="col-head-group" colspan="2">&lt;생산·품질관리&gt;</th>
+      <th class="col-head-group" colspan="4">&lt;금융&gt;</th>
+      <th class="col-head-group">&lt;법률&gt;</th>
+      <th class="col-head-group">&lt;영업&gt;</th>
+      <th class="col-head-group">&lt;부동산&gt;</th>
+      <th class="col-head-group">&lt;판매&gt;</th>
+    </tr>
+    <tr>
+      <th class="col-head-light">품질관리</th>
+      <th class="col-head-light">물류·구매관리</th>
+      <th class="col-head-light">신용분석</th>
+      <th class="col-head-light">자산운용</th>
+      <th class="col-head-light">금융영업·지원</th>
+      <th class="col-head-light">증권·외환</th>
+      <th class="col-head-light">지식재산관리</th>
+      <th class="col-head-light">일반·해외영업</th>
+      <th class="col-head-light">감정평가</th>
+      <th class="col-head-light">e-비즈니스</th>
+    </tr>
+    <tr>
+      <td class="chk">${chk("mgmt_qc")}</td>
+      <td class="chk">${chk("mgmt_scm")}</td>
+      <td class="chk">${chk("mgmt_credit")}</td>
+      <td class="chk">${chk("mgmt_asset")}</td>
+      <td class="chk">${chk("mgmt_finsales")}</td>
+      <td class="chk">${chk("mgmt_fx")}</td>
+      <td class="chk">${chk("mgmt_ip")}</td>
+      <td class="chk">${chk("mgmt_sales")}</td>
+      <td class="chk">${chk("mgmt_appraisal")}</td>
+      <td class="chk">${chk("mgmt_ebiz")}</td>
+    </tr>
+  </table>
+
+  <!-- 4. 경력 기술서 -->
+  <table>
+    <tr>
+      <th class="sec-head" style="width:6%;">경력<br/>기술서</th>
+      <td style="width:94%; text-align:left; vertical-align:top; padding:6pt 10pt; font-size:9.5pt; line-height:1.45;">
+        <div style="margin-bottom:4pt;">
+          <span style="background:#d9d9d9; font-weight:bold; padding:2pt 14pt; border:1pt solid #bbbbbb;">[경력 상세 기술]</span>
+        </div>
+        <div>▪소속기관 : ${val("career_org")}</div>
+        <div>▪부서 : ${val("career_dept")}</div>
+        <div>▪직위 : ${val("career_pos")}</div>
+        <div>▪재직기간 : ${val("career_period")}</div>
+        <div style="margin-bottom:8pt;">▪담당업무 : ${val("career_duty")}</div>
+
+        <div style="margin-bottom:4pt;">
+          <span style="background:#d9d9d9; font-weight:bold; padding:2pt 14pt; border:1pt solid #bbbbbb;">[보유역량 및 연관성 기술]</span>
+          &nbsp;<span class="red" style="font-size:8.5pt;">신산업 분야를 중심으로 작성(산업기술분류 포함)</span>
+        </div>
+        <div>${competencyHtml}</div>
+      </td>
+    </tr>
+  </table>
+</div>
+</body>
+</html>`;
+
+      const blob = new Blob(["\ufeff", wordHtml], {
+        type: "application/msword;charset=utf-8"
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // 초기화 및 자동 저장 이벤트 연결
+    window.addEventListener("DOMContentLoaded", () => {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          applyFormData(JSON.parse(saved));
+          const badge = document.getElementById("saveStatus");
+          badge.textContent = "이전 작성본 불러옴";
+          badge.classList.add("saved");
+        } catch (e) {
+          fillSampleData();
+        }
+      } else {
+        // 최초 실행 시 이미지와 동일한 예시 데이터 표시
+        fillSampleData();
+      }
+
+      document.querySelectorAll("input[type='text'], textarea").forEach((el) => {
+        el.addEventListener("input", () => saveToLocal(false));
+      });
+    });
+  </script>
+</body>
+</html>
